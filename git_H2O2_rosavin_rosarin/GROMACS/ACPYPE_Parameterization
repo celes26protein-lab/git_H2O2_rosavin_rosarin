@@ -1,0 +1,5 @@
+obabel rosavin.pdb -O rosavin_H.pdb -h
+
+acpype -i rosavin.pdb -b rosavin
+
+#acpype -i rosarin.pdb -b rosarin

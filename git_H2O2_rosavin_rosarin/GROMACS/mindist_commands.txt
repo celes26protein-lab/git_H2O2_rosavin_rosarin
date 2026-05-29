@@ -1,0 +1,6 @@
+# Minimum distance analysis
+
+gmx mindist \
+-f md.xtc \
+-s md.tpr \
+-od mindist.xvg

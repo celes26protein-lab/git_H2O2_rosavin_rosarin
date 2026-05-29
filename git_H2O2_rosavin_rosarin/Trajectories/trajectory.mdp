@@ -1,0 +1,30 @@
+# Trajectory Processing
+
+This document summarizes the trajectory processing workflow used for molecular dynamics (MD) analysis of the rosavin–H₂O₂ and rosarin–H₂O₂ systems.
+
+---
+
+# Input Trajectory Files
+
+The following trajectory files generated from GROMACS production MD simulations were used:
+
+| File | Description |
+|---|---|
+| md.xtc | Compressed MD trajectory |
+| md.trr | Full-precision trajectory |
+| md.tpr | Portable run input file |
+| md.edr | Energy file |
+
+---
+
+# Periodic Boundary Condition (PBC) Correction
+
+Periodic boundary conditions were corrected prior to trajectory analysis to avoid artificial molecular jumps across the simulation box.
+
+```bash
+gmx trjconv \
+-f md.xtc \
+-s md.tpr \
+-pbc mol \
+-center \
+-o md_center.xtc

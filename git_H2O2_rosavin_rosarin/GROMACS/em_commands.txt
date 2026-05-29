@@ -1,0 +1,3 @@
+gmx grompp -f em.mdp -c system_final.gro -p topol.top -o em.tpr
+
+gmx mdrun -deffnm em

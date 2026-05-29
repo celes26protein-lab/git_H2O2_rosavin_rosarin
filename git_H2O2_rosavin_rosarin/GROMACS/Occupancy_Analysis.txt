@@ -1,0 +1,6 @@
+#H-occupacy
+gmx select \
+-f md.xtc \
+-s md.tpr \
+-select 'group "H2O2" and within 0.35 of group "rosavin"' \
+-os occupancy.xvg

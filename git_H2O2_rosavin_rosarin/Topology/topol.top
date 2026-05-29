@@ -1,0 +1,13 @@
+#include "amber99sb.ff/forcefield.itp"
+#include "rosarin_GMX.itp"
+#include "h2o2.itp"
+#include "amber99sb.ff/tip3p.itp"
+#include "amber99sb.ff/ions.itp"
+
+[ system ]
+Rosarin + H2O2 in water
+
+[ molecules ]
+rosarin   1
+H2O2      20
+SOL              1399

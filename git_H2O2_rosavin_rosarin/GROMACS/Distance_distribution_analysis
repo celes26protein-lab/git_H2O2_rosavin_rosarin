@@ -1,0 +1,6 @@
+#Distance Distribution Analysis
+gmx distance \
+-f md.xtc \
+-s md.tpr \
+-select 'com of group "H2O2" plus com of group "rosavin"' \
+-oall distance_distribution.xvg

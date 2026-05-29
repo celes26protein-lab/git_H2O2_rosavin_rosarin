@@ -1,0 +1,48 @@
+1. Topology Configuration
+
+The following #include statements were added to topol.top:
+
+#include "amber99sb.ff/forcefield.itp"
+#include "rosavin.itp"
+#include "h2o2.itp"
+#include "amber99sb.ff/tip3p.itp"
+#include "amber99sb.ff/ions.itp"
+
+Example system definition:
+
+[ system ]
+Rosavin + H2O2 in water
+
+[ molecules ]
+rosavin   1
+H2O2      20
+2. Simulation Box Generation
+gmx editconf -f rosavin.gro -o box.gro -c -d 1.2 -bt cubic
+
+gmx insert-molecules \
+-f box.gro \
+-ci h2o2.gro \
+-nmol 20 \
+-o complex.gro
+3. Solvation with SPC/E Water Model
+gmx solvate \
+-cp complex.gro \
+-cs spc216.gro \
+-o solv.gro \
+-p topol.top
+4. H₂O₂ Insertion
+gmx insert-molecules \
+-f solv.gro \
+-ci h2o2.gro \
+-nmol N_H2O2 \
+-o system_final.gro
+
+
+
+
+| Compound | Model                |
+| -------- | -------------------- |
+| Rosavin  | GAFF (ACPYPE)        |
+| Rosarin  | GAFF (ACPYPE)        |
+| H₂O₂     | Fixed small molecule |
+| Water    | SPC/E                |
