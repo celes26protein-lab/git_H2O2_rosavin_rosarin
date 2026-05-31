@@ -1,10 +1,6 @@
 # This file was created Sat May  9 22:37:59 2026
 # Created by:
 #                     :-) GROMACS - gmx mindist, 2019.6 (-:
-# 
-# Executable:   /Users/t.yukako/miniconda3/bin.AVX2_256/gmx
-# Data prefix:  /Users/t.yukako/miniconda3
-# Working dir:  /Users/t.yukako/Desktop/rosavin_results/mindist
 # Command line:
 #   gmx mindist -f md_rosavin.xtc -s md_rosavin.tpr -n index_rosavin.ndx -od rosavin_h2o2_mindist.xvg
 # gmx mindist is part of G R O M A C S:
